@@ -1,16 +1,112 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="utf-8">
     <title>WhatsBlur</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div class="switchDiv">
-      <label class="switch">
-        <input type="checkbox" id="toggle" checked>
-        <span class="slider round"></span>
+    <header class="top">
+      <img src="img/icon48.png" alt="" width="20" height="20">
+      <h1>WhatsBlur</h1>
+      <label class="switch" title="Enable / disable">
+        <input type="checkbox" id="enabled">
+        <span class="slider"></span>
       </label>
-    </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="blur" aria-selected="true">Blur</button>
+      <button type="button" role="tab" data-tab="interface" aria-selected="false">Interface</button>
+    </nav>
+
+    <main id="options">
+      <div class="panel" data-panel="blur">
+        <section>
+          <h2>Intensity</h2>
+          <div class="row range-row">
+            <label for="blurLevel">Blur amount</label>
+            <output id="blurLevelValue" for="blurLevel">5px</output>
+          </div>
+          <input type="range" id="blurLevel" min="1" max="10" step="1">
+        </section>
+
+        <section>
+          <h2>Zones</h2>
+          <div class="row">
+            <span>Chat list</span>
+            <label class="switch small"><input type="checkbox" data-zone="chatList"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <span>Messages</span>
+            <label class="switch small"><input type="checkbox" data-zone="messages"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <span>Contact name &amp; status</span>
+            <label class="switch small"><input type="checkbox" data-zone="header"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <span>Typing area</span>
+            <label class="switch small"><input type="checkbox" data-zone="composer"><span class="slider"></span></label>
+          </div>
+        </section>
+
+        <section>
+          <h2>Behaviour</h2>
+          <div class="row">
+            <span>Reveal on hover</span>
+            <label class="switch small"><input type="checkbox" id="hoverReveal"><span class="slider"></span></label>
+          </div>
+        </section>
+      </div>
+
+      <div class="panel" data-panel="interface" hidden>
+        <section>
+          <h2>Hide interface</h2>
+          <div class="row">
+            <span>Side icon bar</span>
+            <label class="switch small"><input type="checkbox" data-hide="navRail"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <span>"WhatsApp" top bar</span>
+            <label class="switch small"><input type="checkbox" data-hide="titleBar"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <span>"Get WhatsApp for Windows"</span>
+            <label class="switch small"><input type="checkbox" data-hide="windowsPromo"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <span>Welcome screen</span>
+            <label class="switch small"><input type="checkbox" data-hide="welcome"><span class="slider"></span></label>
+          </div>
+        </section>
+
+        <section>
+          <h2>Browser tab</h2>
+          <div class="row">
+            <span>Disguise tab</span>
+            <label class="switch small"><input type="checkbox" id="disguiseEnabled"><span class="slider"></span></label>
+          </div>
+          <div id="disguiseOptions">
+            <label class="field">
+              <span>Tab name</span>
+              <input type="text" id="disguiseTitle" maxlength="60" spellcheck="false" placeholder="Notes">
+            </label>
+            <div class="field">
+              <span>Icon</span>
+              <div class="icon-picker" id="iconPicker" role="radiogroup" aria-label="Tab icon"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Shortcut: <kbd id="shortcut">Alt+Shift+B</kbd></span>
+      <button id="reset" type="button">Reset</button>
+    </footer>
+
+    <script src="scripts/settings.js"></script>
     <script src="scripts/popup.js"></script>
   </body>
 </html>

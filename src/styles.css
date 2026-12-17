@@ -1,66 +1,274 @@
+:root {
+  --green: #25D366;
+  --off: #ccc;
+  --text: #111b21;
+  --muted: #667781;
+  --line: #e9edef;
+}
+
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 body {
-  margin: 0.5rem;
+  width: 260px;
+  color: var(--text);
+  font-size: 13px;
+  background: #fff;
 }
 
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 60px;
-    height: 34px;
-  }
-  
-  .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-  
-  .slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #ccc;
-    -webkit-transition: .4s;
-    transition: .4s;
-  }
-  
-  .slider:before {
-    position: absolute;
-    content: "";
-    height: 26px;
-    width: 26px;
-    left: 4px;
-    bottom: 4px;
-    background-color: white;
-    -webkit-transition: .4s;
-    transition: .4s;
-  }
-  
-  input:checked + .slider {
-    background-color: #25D366;
-  }
-  
-  input:focus + .slider {
-    box-shadow: 0 0 1px #25D366;
-  }
-  
-  input:checked + .slider:before {
-    -webkit-transform: translateX(26px);
-    -ms-transform: translateX(26px);
-    transform: translateX(26px);
-  }
+/* ---------- layout ---------- */
 
-  .switchDiv{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.top h1 {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+main section {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+main h2 {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+
+.range-row output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ---------- tabs ---------- */
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  flex: 1;
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  border-bottom-color: var(--green);
+  color: var(--text);
+}
+
+.tabs button:hover {
+  color: var(--text);
+}
+
+/* ---------- text field & icon picker ---------- */
+
+.field {
+  display: block;
+  margin-top: 8px;
+}
+
+.field > span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.field input[type="text"] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--off);
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+}
+
+.field input[type="text"]:focus {
+  border-color: var(--green);
+}
+
+.icon-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-option {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--off);
+  background: #fff;
+  cursor: pointer;
+}
+
+.icon-option[aria-checked="true"] {
+  border: 3px solid var(--green);
+}
+
+.icon-option img[alt="blank"] {
+  outline: 1px dashed var(--off);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  background: #f7f8fa;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  color: var(--text);
+}
+
+button {
+  padding: 4px 10px;
+  border: 1px solid var(--off);
+  background: #fff;
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--green);
+}
+
+/* ---------- square switch ---------- */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--off);
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: var(--green);
+}
+
+input:focus-visible + .slider {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--green);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+/* smaller variant for option rows */
+.switch.small {
+  width: 40px;
+  height: 22px;
+}
+
+.switch.small .slider:before {
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+}
+
+.switch.small input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* ---------- square range slider ---------- */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin-top: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--off);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  background: var(--green);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px var(--off);
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--green);
+}
