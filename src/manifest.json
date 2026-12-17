@@ -1,8 +1,12 @@
 {
   "manifest_version": 3,
   "name": "WhatsBlur",
-  "version": "0.1",
+  "version": "0.5",
   "description": "Blur chat names on WhatsApp Web",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WhatsBlur"
+  },
   "icons": {
     "16": "img/icon16.png",
     "32": "img/icon32.png",
@@ -10,15 +14,26 @@
     "128": "img/icon128.png"
   },
   "permissions": [
-    "activeTab",
     "storage"
   ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "commands": {
+    "toggle-blur": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Toggle WhatsBlur on/off"
+    }
+  },
   "content_scripts": [
     {
       "matches": [
         "https://web.whatsapp.com/*"
       ],
       "js": [
+        "scripts/settings.js",
         "scripts/blur.js"
       ],
       "run_at": "document_end"
